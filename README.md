@@ -1,33 +1,4 @@
-# Data Project Template
-
-<a target="_blank" href="https://datalumina.com/">
-    <img src="https://img.shields.io/badge/Datalumina-Project%20Template-2856f7" alt="Datalumina Project" />
-</a>
-
-## Cookiecutter Data Science
-This project template is a simplified version of the [Cookiecutter Data Science](https://cookiecutter-data-science.drivendata.org) template, created to suit the needs of Datalumina and made available as a GitHub template.
-
-## Adjusting .gitignore
-
-Ensure you adjust the `.gitignore` file according to your project needs. For example, since this is a template, the `/data/` folder is commented out and data will not be exlucded from source control:
-
-```plaintext
-# exclude data from source control by default
-# /data/
-```
-
-Typically, you want to exclude this folder if it contains either sensitive data that you do not want to add to version control or large files.
-
-## Duplicating the .env File
-To set up your environment variables, you need to duplicate the `.env.example` file and rename it to `.env`. You can do this manually or using the following terminal command:
-
-```bash
-cp .env.example .env # Linux, macOS, Git Bash, WSL
-copy .env.example .env # Windows Command Prompt
-```
-
-This command creates a copy of `.env.example` and names it `.env`, allowing you to configure your environment variables specific to your setup.
-
+# AI 221: Classical Machine Learning
 
 ## Project Organization
 
@@ -35,7 +6,7 @@ This command creates a copy of `.env.example` and names it `.env`, allowing you 
 ├── LICENSE            <- Open-source license if one is chosen
 ├── README.md          <- The top-level README for developers using this project
 ├── data
-│   ├── external       <- Data from third party sources
+│   ├── external       <- Data from third-party sources
 │   ├── interim        <- Intermediate data that has been transformed
 │   ├── processed      <- The final, canonical data sets for modeling
 │   └── raw            <- The original, immutable data dump
@@ -74,36 +45,41 @@ This command creates a copy of `.env.example` and names it `.env`, allowing you 
 
 ```
 
-## Setting Up the Python Environment
+## Setup & Reproduction
 
 To ensure consistency and reproducibility, this project uses a dedicated Python virtual environment. Follow these steps to set it up:
 
-1. **Create the Virtual Environment**:
-   ```bash
-   python3 -m venv .venv-1
-   ```
+### 1. Clone the repository
+```bash
+git clone https://github.com/rosalierazonable/PhD-DS-AI-Classical-Machine-Learning.git
+cd PhD-DS-AI-Classical-Machine-Learning
+```
 
-2. **Activate the Virtual Environment**:
-   - On macOS/Linux:
-     ```bash
-     source .venv-1/bin/activate
-     ```
-   - On Windows:
-     ```cmd
-     .venv-1\Scripts\activate
-     ```
+### 2. **Create and activate a Conda environment**:
+  ```bash
+  conda create -n trafficAccident-env python=3.12 -y
+  conda activate trafficAccident-env
+```
 
-3. **Install Required Packages**:
+### 3. **Install Required Packages**:
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Environment Variables**:
-   - Duplicate the `.env.example` file and rename it to `.env`:
-     ```bash
-     cp .env.example .env
-     ```
-   - Update the `PYTHON_ENV_PATH` variable in `.env` to match the path of your virtual environment:
-     ```env
-     PYTHON_ENV_PATH="/Users/rosalierazonable/Documents/PhD-DS-AI-Classical-Machine-Learning/.venv-1/bin/python"
-     ```
+### 4. **Register the kernel with Jupyter**:
+ ```bash
+     python -m ipykernel install --user --name trafficAccident-env --display-name "Python (trafficAccident-env)"
+ ```
+
+### 5. Open and run the notebooks
+Open the project folder in VS Code
+Open Machine_Exercise_1a.ipynb or Machine_Exercise_1b.ipynb
+Select the Python (trafficAccident-env) kernel from the kernel picker (top-right)
+Run via Kernel → Restart & Run All
+
+``` bash
+Note: No manual data download required. Both notebooks fetch datasets automatically via ucimlrepo:
+
+Machine_Exercise_1a.ipynb — Energy Efficiency dataset (UCI id=242)
+Machine_Exercise_1b.ipynb — Wisconsin Breast Cancer dataset (UCI id=17)
+```
