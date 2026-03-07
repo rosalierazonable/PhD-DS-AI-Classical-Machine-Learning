@@ -61,14 +61,49 @@ This command creates a copy of `.env.example` and names it `.env`, allowing you 
     │
     ├── features.py             <- Code to create features for modeling
     │
-    │    
-    ├── modeling                
-    │   ├── __init__.py 
-    │   ├── predict.py          <- Code to run model inference with trained models          
+    │
+    ├── modeling
+    │   ├── __init__.py
+    │   ├── predict.py          <- Code to run model inference with trained models
     │   └── train.py            <- Code to train models
     │
-    ├── plots.py                <- Code to create visualizations 
+    ├── plots.py                <- Code to create visualizations
     │
     └── services                <- Service classes to connect with external platforms, tools, or APIs
-        └── __init__.py 
+        └── __init__.py
+
 ```
+
+## Setting Up the Python Environment
+
+To ensure consistency and reproducibility, this project uses a dedicated Python virtual environment. Follow these steps to set it up:
+
+1. **Create the Virtual Environment**:
+   ```bash
+   python3 -m venv .venv-1
+   ```
+
+2. **Activate the Virtual Environment**:
+   - On macOS/Linux:
+     ```bash
+     source .venv-1/bin/activate
+     ```
+   - On Windows:
+     ```cmd
+     .venv-1\Scripts\activate
+     ```
+
+3. **Install Required Packages**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Environment Variables**:
+   - Duplicate the `.env.example` file and rename it to `.env`:
+     ```bash
+     cp .env.example .env
+     ```
+   - Update the `PYTHON_ENV_PATH` variable in `.env` to match the path of your virtual environment:
+     ```env
+     PYTHON_ENV_PATH="/Users/rosalierazonable/Documents/PhD-DS-AI-Classical-Machine-Learning/.venv-1/bin/python"
+     ```
